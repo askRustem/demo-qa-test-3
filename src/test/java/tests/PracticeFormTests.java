@@ -6,11 +6,7 @@ import org.junit.jupiter.api.Test;
 import pages.PracticePage;
 import pages.components.ResultTableComponents;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
-
-public class PracticeForm extends BaseTests {
+public class PracticeFormTests extends BaseTests {
 
     PracticePage practicePage = new PracticePage();
     ResultTableComponents resultTableComponents = new ResultTableComponents();
