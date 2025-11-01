@@ -9,8 +9,8 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class ResultTableComponents {
     private SelenideElement
-        resultTable = $(".modal-content"),
-        closeButton = $("#closeLargeModal");
+        resultTable = $(".modal-content");
+
 
     public ResultTableComponents checkResultInTable(String key, String value){
         resultTable.$(byText(key)).parent().shouldHave(text(value));

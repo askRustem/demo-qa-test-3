@@ -1,4 +1,4 @@
-package BaseTry;
+package baseTry;
 
 import org.junit.jupiter.api.*;
 

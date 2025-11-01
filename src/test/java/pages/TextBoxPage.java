@@ -7,7 +7,7 @@ import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
 public class TextBoxPage {
-    private SelenideElement
+    private final SelenideElement
             userNameInput = $("#userName"),
             userEmailInput = $("#userEmail"),
             userCurrentAddressInput = $("#currentAddress"),
