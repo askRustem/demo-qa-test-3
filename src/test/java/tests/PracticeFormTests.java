@@ -1,6 +1,7 @@
 package tests;
 
 import com.codeborne.selenide.Configuration;
+import data.TestData;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import pages.PracticePage;
@@ -10,7 +11,7 @@ public class PracticeFormTests extends BaseTests {
 
     PracticePage practicePage = new PracticePage();
     ResultTableComponents resultTableComponents = new ResultTableComponents();
-
+    TestData testData = new TestData();
 
     @BeforeAll
     static void congiguration() {
@@ -23,31 +24,31 @@ public class PracticeFormTests extends BaseTests {
     void positiveTest() {
 
         practicePage.openPage()
-                .setFirstName("Rustem")
-                .setLastName("Askerov")
-                .setEmail("example@example.com")
-                .setGender("Male")
-                .setUserNumber("3312390123")
-                .setDateOfBirthDay("25", "November", "1997")
-                .setSubject("a")
-                .setHobbies("Sports")
-                .uploadPicture("test.png")
-                .setCurrentAddress("MyCurrentAddress")
-                .setState("NCR")
-                .setCity("Delhi")
+                .setFirstName(testData.firstName)
+                .setLastName(testData.lastName)
+                .setEmail(testData.email)
+                .setGender(testData.gender)
+                .setUserNumber(testData.phoneNumber)
+                .setDateOfBirthDay(testData.day, testData.month, testData.year)
+                .setSubject(testData.subject)
+                .setHobbies(testData.hobby)
+                .uploadPicture(testData.avatar)
+                .setCurrentAddress(testData.streetAddress)
+                .setState(testData.state)
+                .setCity(testData.city)
                 .clickSubmit();
 
         resultTableComponents.checkTableIsOpen()
-                .checkResultInTable("Student Name", "Rustem Askerov")
-                .checkResultInTable("Student Email", "example@example.com")
-                .checkResultInTable("Gender", "Male")
-                .checkResultInTable("Mobile", "3312390123")
-                .checkResultInTable("Date of Birth", "25 November,1997")
-                .checkResultInTable("Subjects", "Maths")
-                .checkResultInTable("Hobbies", "Sports")
-                .checkResultInTable("Picture", "test.png")
-                .checkResultInTable("Address", "MyCurrentAddress")
-                .checkResultInTable("State and City", "NCR Delhi");
+                .checkResultInTable("Student Name", testData.firstName + " " + testData.lastName)
+                .checkResultInTable("Student Email", testData.email)
+                .checkResultInTable("Gender", testData.gender)
+                .checkResultInTable("Mobile", testData.phoneNumber)
+                .checkResultInTable("Date of Birth", testData.day + " " + testData.month + "," + testData.year)
+                .checkResultInTable("Subjects", testData.subject)
+                .checkResultInTable("Hobbies", testData.hobby)
+                .checkResultInTable("Picture", testData.avatar)
+                .checkResultInTable("Address", testData.streetAddress)
+                .checkResultInTable("State and City", testData.state + " " + testData.city);
 
 
     }
@@ -55,19 +56,19 @@ public class PracticeFormTests extends BaseTests {
     @Test
     void setRequiredFields(){
         practicePage.openPage()
-                .setFirstName("Rustem")
-                .setLastName("Askerov")
-                .setEmail("example@example.com")
-                .setGender("Male")
-                .setUserNumber("1234567890")
-                .setDateOfBirthDay("25", "November", "1997")
+                .setFirstName(testData.firstName)
+                .setLastName(testData.lastName)
+                .setEmail(testData.email)
+                .setGender(testData.gender)
+                .setUserNumber(testData.phoneNumber)
+                .setDateOfBirthDay(testData.day, testData.month, testData.year)
                 .clickSubmit();
         resultTableComponents.checkTableIsOpen()
-                .checkResultInTable("Student Name", "Rustem Askerov")
-                .checkResultInTable("Student Email", "example@example.com")
-                .checkResultInTable("Gender", "Male")
-                .checkResultInTable("Mobile", "1234567890")
-                .checkResultInTable("Date of Birth", "25 November,1997");
+                .checkResultInTable("Student Name", testData.firstName + " " + testData.lastName)
+                .checkResultInTable("Student Email", testData.email)
+                .checkResultInTable("Gender", testData.gender)
+                .checkResultInTable("Mobile", testData.phoneNumber)
+                .checkResultInTable("Date of Birth", testData.day + " " + testData.month + "," + testData.year);
     }
 
     @Test
